@@ -248,6 +248,34 @@ history, except for correcting factual mistakes.
 
 - Current Desk state shows only the base Framework workspace. The Friday app has not been created or installed yet.
 
+### Fork Remote Decision
+
+- Project direction clarified: Friday's fork is now the source of truth for this work.
+- The bench Frappe checkout at `/home/friday/friday/friday-bench/apps/frappe` was disconnected from the official `frappe/frappe` remote.
+- Removed remote:
+
+  ```text
+  upstream = https://github.com/frappe/frappe.git
+  ```
+
+- Kept Friday fork remote:
+
+  ```text
+  origin = https://github.com/Friday-Labs-Inc/frappe.git
+  ```
+
+- Removed local branch tracking from `version-16` because it previously tracked `upstream/version-16`.
+- Current local branch in the bench Frappe checkout:
+
+  ```text
+  version-16 e61c3950fa chore(release): Bumped to Version 16.18.2
+  ```
+
+### Historical First Contribution
+
+- Added `docs/project/FIRST_MILESTONE.md` as a small historical marker for the first working local Friday foundation.
+- This is intentionally documentation-only. Generated bench files remain untracked and should not be committed.
+
 ### Next Slice 1 Setup Actions
 
 - Create and install the Friday app inside the bench:
